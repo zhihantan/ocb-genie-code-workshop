@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    workshop_setup:
+      name: "OCB Genie Code workshop · 1 setup and validate"
+      description: Creates the synthetic workshop data in <catalog>.lab_data, then validates it (about 5 minutes on serverless).
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../setup/00_setup_workshop.py
+            base_parameters:
+              catalog: ${var.catalog}
+              participant_group: ${var.participant_group}
+              create_catalog: "true"
+        - task_key: validate
+          depends_on:
+            - task_key: setup
+          notebook_task:
+            notebook_path: ../setup/01_validate_setup.py
+            base_parameters:
+              catalog: ${var.catalog}

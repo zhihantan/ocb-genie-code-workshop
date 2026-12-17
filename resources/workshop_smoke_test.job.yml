@@ -1,0 +1,36 @@
+resources:
+  jobs:
+    workshop_smoke_test:
+      name: "OCB Genie Code workshop · 2 smoke test"
+      description: Re-validates the data and runs Start Here and the lab solutions in schema facilitator_smoke. Run at T-2 and on the morning of the workshop.
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: validate
+          notebook_task:
+            notebook_path: ../setup/01_validate_setup.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: start_here
+          depends_on:
+            - task_key: validate
+          notebook_task:
+            notebook_path: ../labs/00_Start_Here.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: lab1_solution
+          depends_on:
+            - task_key: validate
+          notebook_task:
+            notebook_path: ../solutions/Lab1_Ascore_Features_SOLUTION.py
+            base_parameters:
+              catalog: ${var.catalog}
+              target_schema: facilitator_smoke
+        - task_key: lab2a_solution
+          depends_on:
+            - task_key: validate
+          notebook_task:
+            notebook_path: ../solutions/Portfolio_Mart_Monthly_SOLUTION.py
+            base_parameters:
+              catalog: ${var.catalog}
+              snapshot_month: "2026-11"
+              target_schema: facilitator_smoke

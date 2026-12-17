@@ -1,0 +1,39 @@
+# Declarative Automation Bundle for facilitators (optional).
+# Attendees don't need it: they work from their own Git folder copy of this repo.
+#
+#   databricks bundle validate --profile <profile>
+#   databricks bundle deploy   --profile <profile>            # target dev (default)
+#   databricks bundle run workshop_setup      --profile <profile>
+#   databricks bundle run workshop_smoke_test --profile <profile>
+#
+# Target "shared" syncs the repo to /Workspace/Shared/ocb-genie-code-workshop so that attendees can
+# clone it into their home folder when GitHub is not reachable from the workspace.
+
+bundle:
+  name: ocb-genie-code-workshop
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the workshop data and attendee schemas
+    default: ocb_genie_code_lab
+  participant_group:
+    description: Group that gets USE CATALOG, CREATE SCHEMA and read access to lab_data
+    default: account users
+  viewer_group:
+    description: Workspace group that can view the shared copy of the repo (target shared)
+    default: users
+
+targets:
+  dev:
+    default: true
+    mode: development
+
+  shared:
+    workspace:
+      root_path: /Workspace/Shared/ocb-genie-code-workshop
+    permissions:
+      - level: CAN_VIEW
+        group_name: ${var.viewer_group}
