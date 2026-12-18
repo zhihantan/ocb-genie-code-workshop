@@ -57,10 +57,10 @@ Selection criteria: **(a)** frequent, painful work today; **(b)** covers all thr
 ## 3 · Format: why it is not packed
 
 - **Two labs per person.** Everyone does Lab 1; then each attendee picks the track that matches their job. Use cases #4, #6 and #7 describe one daily loop, so Lab 2A teaches them as one story instead of three demos.
-- **Core path at about 75% of each time box.** Fast attendees continue with stretch goals; slower ones finish the core path. The last step of each lab is short and can be shown from the front if a group runs late, so nobody has to rush.
+- **Core path at about 75–80% of each time box.** Each lab ends with a short **flex step** (Lab 1 step 5, Lab 2A step 4, Lab 2B step 5) and a few minutes of buffer. If a group runs late, the facilitator shows the flex step from the front, so nobody has to rush. Fast attendees continue with stretch goals.
 - **Buffers.** A 10-minute break between the labs doubles as catch-up time, and the wrap-up is fixed at 20 minutes.
 - **Self-paced written guides** with *"what good looks like"* checks, so facilitators coach instead of dictating clicks.
-- **Short, verified data.** Setup is run and validated in advance; every lab step was dry-run on serverless, with timings.
+- **Verified data and notebooks.** The data setup, lab notebooks and reference solutions were dry-run on serverless, with timings. Facilitators dry-run the Genie Code prompts in the target workspace at T-10 (section 8).
 
 ## 4 · Agenda (120 minutes)
 
@@ -84,10 +84,12 @@ Selection criteria: **(a)** frequent, painful work today; **(b)** covers all thr
 | Step | Min | What attendees do | Genie Code capability | Success check |
 |---|---|---|---|---|
 | 1 | 5 | `/findTables`, then grain, joins, PII and date ranges for four tables | Unity Catalog metadata and comments, data queries | Mentions SCD2 `dim_customer` and the three PII columns |
-| 2 | 10 | One prompt → 24 features (6 measures × 1/3/6/12 months) → run | Bulk, structured code that uses real names; runs the code | 222,241 rows; names follow `AGENTS.md` |
+| 2 | 8 | One prompt → 24 features (6 measures × 1/3/6/12 months) → run | Bulk, structured code that uses real names; runs the code | 222,241 rows; names follow `AGENTS.md` |
 | 3 | 5 | Null, negative, min/max and uniqueness checks for every column | Repetitive generation | One query for all 24 columns, all checks green |
 | 4 | 7 | Convert a legacy Oracle query (`(+)`, `DECODE`, `NVL2`, different code values) | Conversion that looks up the real code values in the data | 126,788 rows: the outer join is preserved |
-| 5 | 5 | Review against `AGENTS.md`, add comments | Project instructions in Git folders; standards without admin rights | Cites the rules; adds table and column comments |
+| 5 · flex | 5 | Review against `AGENTS.md`, add comments | Project instructions in Git folders; standards without admin rights | Cites the rules; adds table and column comments |
+
+Core path: 26 of the 33 minutes on the keyboard (setup and steps 1–4). The CIC feature table is a stretch goal.
 
 ### Lab 2A · Debug, fix, optimize and schedule (40 min, DE & Platform): use case B
 
@@ -96,10 +98,12 @@ Approval mode is **Ask first**, so every tool call is approved by the attendee.
 
 | Step | Min | What happens | Root cause (planted) | Success check |
 |---|---|---|---|---|
-| 1 | 7 | **Diagnose error** → ask for evidence → approve a fix | DLP export now sends `dpd = 'N/A'` for new loans (2,644 rows) | Explicit rule `'N/A'` → 0; other bad values still fail |
+| 1 | 7 | **Diagnose Error** → ask for evidence → approve a fix | DLP export now sends `dpd = 'N/A'` for new loans (2,644 rows) | Explicit rule `'N/A'` → 0; other bad values still fail |
 | 2 | 10 | *"Find which join makes outstanding too high; evidence first"* → fix | `dim_customer` became SCD2; join fan-out +28% | Reconciles with Finance for all 4 products |
 | 3 | 10 | *"Find the bottleneck, optimize, prove identical"* with the `ocb-reconciliation` skill | Python UDF plus a region × product loop | About 1.5 min → about 20 s; `EXCEPT ALL` = 0 both ways |
-| 4 | 7 | *"Create a monthly job …"* (serverless, schedule, parameters, retry, alert) | | Job created and paused; settings match the prompt |
+| 4 · flex | 7 | *"Create a monthly job …"* (serverless, schedule, parameters, retry, alert) | | Job created and paused; settings match the prompt |
+
+Core path: 27 of the 37 minutes after the track kick-off (steps 1–3).
 
 ### Lab 2B · Business request → AI/BI dashboard (40 min, DA / DS): use case C
 
@@ -107,11 +111,13 @@ Approval mode is **Ask first**, so every tool call is approved by the attendee.
 
 | Step | Min | What happens | Genie Code capability | Success check |
 |---|---|---|---|---|
-| 1 | 7 | Request → spec mapped to metric-view measures, plus open questions | Requirement definition grounded in governed metrics | No new NPL formula |
+| 1 | 5 | Request → spec mapped to metric-view measures, plus open questions | Requirement definition grounded in governed metrics | No new NPL formula |
 | 2 | 15 | Dashboard agent builds pages, datasets, charts and filters | Dashboard authoring agent, `ocb-dashboard-standards` skill | All requested visuals present |
 | 3 | 5 | Check KPIs against reference values; ask for the query behind the NPL ratio counter | Explain and verify | 8,910.2 tỷ · NPL 3.00% · digital 7.81% |
 | 4 | 5 | Three key messages, then beautify | Analysis and layout | Finds the digital NPL rise and the Mekong Delta |
-| 5 | 5 | Publish (approval), share to a group, schedule, Genie Code scheduled task | Access and operations | Schedule and task created |
+| 5 · flex | 5 | Publish (approval), look at sharing to a group, add the monthly schedule | Access and operations | Published; schedule set |
+
+Core path: 30 of the 37 minutes after the track kick-off (steps 1–4). A Genie Code scheduled task that reviews the dashboard is a stretch goal.
 
 ## 6 · Roles and staffing
 
@@ -162,11 +168,12 @@ Tip: Genie Code's free monthly allowance resets on the 1st of the month. A date 
 |---|---|
 | Access or settings not ready on the day | Pre-work at T-5; admin on call; checklist with verification steps; fallback workspace (option B) |
 | Agent answers vary between attendees | Guides describe *what good looks like*, not exact text; facilitators coach *"verify against the expected result"* |
-| An agent step is slow, or loops | Core paths sized at about 75% of the time; "stop, add detail, continue" coaching; solution notebooks for anyone who falls behind |
+| An agent step is slow, or loops | Core paths sized at about 75–80% of the time, with a flex step at the end of each lab; "stop, add detail, continue" coaching; solution notebooks for anyone who falls behind |
 | A budget threshold blocks an attendee | Check per-user budgets at T-2; keep the model on **Auto**; avoid the end of the month |
 | GitHub is not reachable from OCB's network | Import the repo as a zip, mirror it to OCB's GitLab, or deploy it to a shared folder with the bundle (`databricks bundle deploy -t shared`) |
 | A Vietnamese prompt gives a less precise answer | Every prompt also exists in English; keep identifiers exactly as in Unity Catalog |
 | An agent touches something it shouldn't | **Ask first** in Lab 2A; personal schemas; `lab_data` is read-only for attendees by Unity Catalog grants |
+| Schedules created in the labs keep running afterwards | The Lab 2A job is created paused. Dashboard schedules and Genie Code scheduled tasks (stretch goals) are deleted at the end of the session (facilitator guide, *After the session*) |
 
 ## 11 · After the workshop: proposed follow-ups
 

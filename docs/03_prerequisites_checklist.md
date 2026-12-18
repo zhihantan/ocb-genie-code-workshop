@@ -7,8 +7,8 @@ Complete by **T-5 days**. Each item has an owner and a way to verify it. Items m
 | ★ | Item | How to verify |
 |---|---|---|
 | ★ | Genie Code available in the workshop workspace, with its agentic features | Open ✨ Genie Code, ask *"Run SELECT 1"*: it runs the query in the chat |
-| ★ | **Partner-powered AI features** enabled for the account and the workspace (needed for the dashboard authoring agent in Lab 2B) | Account console → Settings → Feature enablement; workspace admin settings |
-| ★ | Data-residency setting confirmed: for workspaces outside the US and EU, some agentic features use **cross-Geo processing** (*Enforce data processing within workspace Geography for Designated Services* turned off). Confirm against OCB policy | Account console → Settings; then the Genie Code check above |
+| ★ | **Partner-powered AI features** enabled for the account and the workspace. Required for the dashboard authoring agent in Lab 2B; with it off, Genie Code falls back to a Databricks-hosted model, which needs cross-Geo processing in OCB's region (next line) | Account console → Settings → Feature enablement; workspace admin settings |
+| ★ | Data-residency setting confirmed. For workspaces outside the Americas and Europe, some Genie Code models and features need **cross-Geo processing** (the account setting *Enforce data processing within workspace Geography for Designated Services* turned off). Confirm against OCB policy | Account console → Settings; then the Genie Code check above |
 | ★ | **Serverless compute** for notebooks and jobs | Attach a notebook to *Serverless* |
 | ★ | A **serverless SQL warehouse** for dashboards, with `CAN USE` for attendees | SQL Warehouses → Permissions |
 |   | Genie budgets allow about 2 hours of agentic work per attendee on the day (or no blocking budget applies) | Account console → Usage → Budgets (resource type Unity Gateway, tag `databricks-product: genie`) |

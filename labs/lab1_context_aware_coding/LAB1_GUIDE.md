@@ -46,7 +46,7 @@ For @loan_applications, @casa_transactions, @cic_inquiries and @dim_customer: wh
 
 ---
 
-## Step 2 · Generate the window features (10 min)
+## Step 2 · Generate the window features (8 min)
 
 Click into the **Step 2** cell, press `Cmd + I` (Mac) or `Ctrl + I` (Windows), or use the panel:
 
@@ -64,14 +64,6 @@ Write a SQL statement that creates the table ft_ascore_casa in my personal schem
 - Row count = **222,241** applications.
 
 🔍 **Verify.** If the row count is lower, ask Genie Code: *"Why is the row count lower than the number of applications since 2025-01-01?"* (usually an inner join).
-
-**Repetitive follow-up (2 min):**
-
-```
-Add the same four windows for credit bureau inquiries from @cic_inquiries in a separate table ft_ascore_cic: total inquiries, inquiries by banks, inquiries by finance companies.
-```
-
-> 🇻🇳 `Thêm 4 cửa sổ thời gian tương tự cho dữ liệu tra cứu CIC từ @cic_inquiries vào bảng riêng ft_ascore_cic: tổng số lần tra cứu, số lần tra cứu bởi ngân hàng, số lần tra cứu bởi công ty tài chính.`
 
 ---
 
@@ -102,7 +94,8 @@ Convert this Oracle SQL to Databricks SQL using the equivalent Unity Catalog tab
 ✅ **What good looks like**
 - `(+)` → `LEFT JOIN` **with the date conditions in the `ON` clause**, not in `WHERE`.
 - `'SAL'` → `'SALARY'` and `'C'` → `'CR'`, found by querying the distinct values.
-- `NVL` → `coalesce`, `DECODE` → `CASE WHEN`, `TO_CHAR(d, 'YYYYMM')` → `date_format(d, 'yyyyMM')`, `TRUNC(a) - TRUNC(b)` → `datediff(a, b)`, `NVL2` → `CASE WHEN … IS NOT NULL`, `TO_DATE('01/12/2025', 'DD/MM/YYYY')` → `DATE'2025-12-01'`.
+- `TO_CHAR(d, 'YYYYMM')` → `date_format(d, 'yyyyMM')`, `TRUNC(a) - TRUNC(b)` → `datediff(a, b)`, `TO_DATE('01/12/2025', 'DD/MM/YYYY')` → `DATE'2025-12-01'`.
+- `NVL`, `NVL2` and `DECODE` either kept (Databricks SQL supports all three) or rewritten as `coalesce` and `CASE WHEN`. Both are correct.
 - The result has **126,788** rows: every application since 2025-12-01, including those with no transactions.
 
 🔍 **The trap.** If the date filters end up in `WHERE`, the outer join silently becomes an inner join and rows disappear. Ask: *"Did the conversion keep the outer join? Prove it with a row count."*
@@ -112,7 +105,9 @@ For whole migration projects with hundreds of scripts, Databricks offers **Genie
 
 ---
 
-## Step 5 · Make it follow OCB conventions (5 min)
+## Step 5 · Make it follow OCB conventions (5 min, flex step)
+
+Running late? Finish Step 4 first: the facilitator shows this step from the front just before the break.
 
 1. Open **`AGENTS.md`** at the root of this repo (1 min). The team writes conventions once; Genie Code reads the file for every notebook below that folder.
 2. Start a **new chat** and ask:
@@ -141,6 +136,13 @@ It names `AGENTS.md` (and the skills you registered in Start Here) as its contex
 
 ## Stretch goals
 
+- The same pattern for a second source:
+
+  ```
+  Add the same four windows for credit bureau inquiries from @cic_inquiries in a separate table ft_ascore_cic: total inquiries, inquiries by banks, inquiries by finance companies.
+  ```
+
+  > 🇻🇳 `Thêm 4 cửa sổ thời gian tương tự cho dữ liệu tra cứu CIC từ @cic_inquiries vào bảng riêng ft_ascore_cic: tổng số lần tra cứu, số lần tra cứu bởi ngân hàng, số lần tra cứu bởi công ty tài chính.`
 - Convert your Step 2 SQL to PySpark and back. Ask Genie Code which version it would schedule, and why.
 - Turn the feature build into an incremental `MERGE INTO` that only processes new applications.
 - Ask: *"Define the bad flag (ever more than 90 DPD within 12 months of disbursement) and show the bad rate by band of f_casa_salary_cnt_6m."* Payroll customers should show a clearly lower bad rate.

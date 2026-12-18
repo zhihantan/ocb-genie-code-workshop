@@ -103,11 +103,11 @@ checks = "\nUNION ALL\n".join(
     f"min({c}) AS min_value, max({c}) AS max_value, round(avg({c}), 1) AS avg_value FROM {ft}" for c in cols)
 display(spark.sql(checks))
 display(spark.sql(f"SELECT count(*) - count(DISTINCT application_id) AS duplicate_application_ids FROM {ft}"))
-# Logical checks: windows must be monotonic (1m <= 3m <= 6m <= 12m)
-display(spark.sql(f"""
-  SELECT count_if(NOT (f_casa_inflow_sum_1m <= f_casa_inflow_sum_3m AND f_casa_inflow_sum_3m <= f_casa_inflow_sum_6m
-                       AND f_casa_inflow_sum_6m <= f_casa_inflow_sum_12m)) AS non_monotonic_rows
-  FROM {ft}"""))
+# Logical checks: every measure must be monotonic over the windows (1m <= 3m <= 6m <= 12m)
+order_checks = ",\n  ".join(
+    f"count_if(NOT (f_casa_{m}_1m <= f_casa_{m}_3m AND f_casa_{m}_3m <= f_casa_{m}_6m AND f_casa_{m}_6m <= f_casa_{m}_12m)) AS {m}_out_of_order"
+    for m in measures)
+display(spark.sql(f"SELECT\n  {order_checks}\nFROM {ft}"))
 
 # COMMAND ----------
 

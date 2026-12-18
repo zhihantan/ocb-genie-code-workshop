@@ -21,15 +21,15 @@ Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.
 | 0:07 | 3 | **Live demo** (script below) | Lead | Full-page Genie Code: one question on the data, then a peek at `AGENTS.md` | Don't run anything slow live |
 | 0:10 | 5 | Start Here | All | *"Run all, then do the 4 settings at the bottom."* Floaters walk the room | Anyone with ❌ → OCB admin, now |
 | 0:15 | 2 | Lab 1 intro | Lead | Scenario: A-score features. *"Prompts are in the guide, in English and Vietnamese. Check every result against **What good looks like**."* | |
-| 0:17 | 33 | **Lab 1** | All | Floaters coach; lead calls time checks at 0:25 (step 2), 0:35 (step 4), 0:45 (step 5) | See the coaching notes below |
+| 0:17 | 33 | **Lab 1** | All | Floaters coach; lead calls time checks at 0:23 (step 2), 0:36 (step 4) and 0:43 (step 5, the flex step). At 0:46, show step 5 from the front for anyone still on step 4 | See the coaching notes below |
 | 0:50 | 10 | Break / catch-up | | Remind: after the break, open the guide for your track | Behind on Lab 1? Use the break to finish step 4, skip step 5 |
 | 1:00 | 3 | Track kick-off | Track leads | 2A: switch to **Ask first** now. 2B: read `business_request.md` first | Wrong track? Fine, they can switch |
-| 1:03 | 37 | **Lab 2A / 2B** | Tracks | Time checks at 1:15, 1:25 and 1:35. At 1:30, pick the show-and-tell volunteers (one per track) | Stuck agents: *stop, add detail, continue* |
+| 1:03 | 37 | **Lab 2A / 2B** | Tracks | Time checks. 2A: 1:10 step 2 · 1:20 step 3 · 1:30 step 4 (flex). 2B: 1:08 step 2 · 1:23 step 3 · 1:33 step 5 (flex). At 1:30, pick the show-and-tell volunteers (one per track) | Stuck agents: *stop, add detail, continue* |
 | 1:40 | 8 | Show and tell | Volunteers | 4 minutes each: 2A shows the reconciliation ✅ and the before/after runtime; 2B shows the dashboard and its three messages | Volunteer drives, facilitator narrates |
 | 1:48 | 10 | Production guardrails, cost, Q&A | Lead | Slides 9–12 (answers to OCB's questions). Park deep dives for the follow-up sessions | Use `04_advisory_answers.md` for precise wording |
 | 1:58 | 2 | Next steps and survey | OCB host | Slide 13: the three follow-ups; survey QR code | |
 
-**If you run late:** cut Lab 1 step 5 (show it from the front in 2 minutes) and Lab 2A step 4 / Lab 2B step 5 (demo them during the wrap-up). **Never cut the wrap-up**: it answers OCB's questions.
+**If you run late:** cut the flex steps: Lab 1 step 5 (show it from the front in 2 minutes) and Lab 2A step 4 / Lab 2B step 5 (demo them during the wrap-up). **Never cut the wrap-up**: it answers OCB's questions.
 
 ## Live demo script (3 minutes)
 
@@ -62,7 +62,8 @@ Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.
 | 2 | Uses `is_current` | Fine for this month. Ask: *"And if we re-run September?"* (as-of join) |
 | 3 | The skill is not used | Skills folder not registered (Start Here, setting 3), or the chat is older than the registration → new chat |
 | 3 | Optimized output differs | Usually the bucket boundaries or the disbursed flag. Ask Genie Code to diff the two versions with `EXCEPT ALL` |
-| 4 | Genie Code offers UI steps instead of creating the job | Accept the bundle-YAML route (see the guide). Both are valid |
+| 4 | Genie Code offers UI steps instead of creating the job | The attendee creates the job in the Jobs UI with the settings Genie Code lists, then asks it to check the job against the prompt (see the guide) |
+| 4 | Someone ran the job: *"No Finance control totals for <month> yet"* | Expected. An empty `snapshot_month` means the previous calendar month, and the synthetic data ends with November 2026. The guard stops a run before Finance has closed the month |
 
 ### Lab 2B
 
@@ -78,7 +79,7 @@ Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.
 
 | Question | Short answer |
 |---|---|
-| *Does our data leave Databricks?* | Genie Code runs in your workspace under your permissions. Prompts and the needed context go to zero-data-retention model endpoints; no training on your data; Geo residency controls apply |
+| *Does our data leave Databricks?* | Genie Code runs in your workspace under your permissions. Prompts and the needed context go to model endpoints run by Databricks, or by model partners under zero-data-retention terms; your data isn't used to train models offered to third parties; Geo residency controls apply |
 | *How much will this cost?* | A free monthly allowance per user, then pay-as-you-go. Budgets per user and group with alerts. Habits matter: one chat per task, `@` references, skills |
 | *Can it break production?* | Not beyond the user's permissions. Agents work in DEV; production changes go through Git, review and CI/CD as a service principal; Ask first near shared assets |
 | *Can it read all our repos?* | It works from what you open, reference and retrieve, plus `AGENTS.md` on the path. Organize repos under a parent with a platform map. A clinic on your repos is a proposed follow-up |
@@ -87,6 +88,7 @@ Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.
 
 ## After the session
 
+- [ ] Before people leave: ask them to delete any **Genie Code scheduled tasks** (full-page Genie Code → Schedules) and **dashboard schedules** they created. Both keep running monthly, and scheduled tasks use the attendee's Genie allowance. The Lab 2A jobs are paused and cost nothing.
 - [ ] Collect the survey; share the deck and this repo link with the OCB host.
 - [ ] Record the completion rates per lab (rough show of hands is fine).
 - [ ] Send the follow-up proposal: platform mapping clinic, production guardrails session, two-week pilot.

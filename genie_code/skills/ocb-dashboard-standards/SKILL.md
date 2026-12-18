@@ -24,8 +24,8 @@ Example standards written for the workshop. Replace them with the bank's own BI 
 
 ## Formats
 
-- VND amounts in billions: value / 1e9, one decimal, suffix ` tỷ` (for example `9,462.3 tỷ`). Thousands separators always.
-- Ratios as percentages with 2 decimals (`3.04%`). Counts as integers with separators.
+- VND amounts in billions: value / 1e9, one decimal, suffix ` tỷ` (format example: `1,234.5 tỷ`). Thousands separators always.
+- Ratios as percentages with 2 decimals (format example: `2.15%`). Counts as integers with separators.
 - Titles in sentence case, stating the measure and unit: `NPL ratio by region (%)`. Add the Vietnamese term in brackets for business KPIs: `Outstanding (dư nợ)`, `NPL ratio (tỷ lệ nợ xấu)`, `Disbursement (giải ngân)`.
 - Every chart has a one-line description that says how to read it.
 

@@ -135,7 +135,10 @@ display(spark.sql(f"""
 display(spark.sql(f"""
   SELECT snapshot_month, product_name, round(MEASURE(npl_ratio) * 100, 2) AS npl_ratio_pct
   FROM {SRC}.mv_loan_portfolio GROUP BY ALL ORDER BY snapshot_month, product_name"""))
+# Top 10 branches by NPL ratio, ignoring branches below 50 billion VND outstanding (as in the Lab 2B request)
 display(spark.sql(f"""
-  SELECT branch_name, region, round(MEASURE(outstanding_vnd) / 1e9, 1) AS outstanding_bn_vnd, round(MEASURE(npl_ratio) * 100, 2) AS npl_ratio_pct
-  FROM {SRC}.mv_loan_portfolio WHERE snapshot_month = {nov} GROUP BY ALL ORDER BY npl_ratio_pct DESC LIMIT 5"""))
+  SELECT branch_name, region, round(o / 1e9, 1) AS outstanding_bn_vnd, round(r * 100, 2) AS npl_ratio_pct
+  FROM (SELECT branch_name, region, MEASURE(outstanding_vnd) AS o, MEASURE(npl_ratio) AS r
+        FROM {SRC}.mv_loan_portfolio WHERE snapshot_month = {nov} GROUP BY ALL)
+  WHERE o >= 50e9 ORDER BY r DESC LIMIT 10"""))
 print("✅ Environment ready")

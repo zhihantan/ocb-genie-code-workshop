@@ -41,6 +41,9 @@ me = spark.sql("SELECT current_user()").first()[0]
 target_schema = dbutils.widgets.get("target_schema").strip() or "u_" + re.sub(r"[^a-z0-9]", "_", me.split("@")[0].lower())
 target = f"{catalog}.{target_schema}.gold_portfolio_monthly"
 print(f"Building {target} for snapshot month {snapshot_month}")
+# Never build a month that Finance has not closed (scheduled runs on the 2nd process the previous month)
+if spark.table(f"{src}.ctl_portfolio_totals").filter(F.col("snapshot_month") == F.lit(snapshot_date).cast("date")).isEmpty():
+    raise ValueError(f"No Finance control totals for {snapshot_month} yet: run this notebook after month-end close")
 
 # COMMAND ----------
 

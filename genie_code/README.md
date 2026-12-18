@@ -21,12 +21,12 @@ To check, ask Genie Code: *"Which skills can you use in this chat?"*
 
 ## Promote a skill to the whole workspace (admins, after the workshop)
 
-Copy the skill folder to `/Workspace/.assistant/skills/<skill-name>/`, or use **Customizations → Skills → New → For everyone in this workspace → Upload**.
+Copy the skill folder to `/Workspace/.assistant/skills/<skill-name>/`, or use **Customizations → Skills → New → For everyone in this workspace → Upload from computer**.
 Keep the source in Git and review changes like code. When a skill is edited, attendees start a new chat to pick up the change.
 
 ## Writing good skills and instructions
 
-- **Instructions** (`AGENTS.md`, workspace instructions): short, always-on rules, under 20,000 characters. They load with **every** message, so keep them lean.
+- **Instructions** (`AGENTS.md`, workspace and user instructions): short, always-on rules. Workspace and user instruction files are capped at 20,000 characters. All instructions load with **every** message, so keep them lean.
 - **Skills**: task-specific procedures with steps, examples and optional scripts, loaded only when the request matches the `description`. Write the description as *"Use when …"* with the words people actually type.
 - Start from a real task the team does often. Test it on two or three real prompts, then tighten the wording where Genie Code went wrong.
 - A skill that runs a script turns a long, multi-turn task into one short turn, which makes it **faster and cheaper** for everyone who uses it.

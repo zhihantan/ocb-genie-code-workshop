@@ -10,7 +10,7 @@
 
 | Before (today) | With Genie Code |
 |---|---|
-| Read the error log, copy it into an AI tool, try fixes one by one | **Diagnose error** reads the error, the notebook and the tables, and proposes a fix in a diff |
+| Read the error log, copy it into an AI tool, try fixes one by one | **Diagnose Error** reads the error, the notebook and the tables, and proposes a fix in a diff |
 | Run each table one by one to see which one is wrong | Genie Code checks row counts at each step and shows which join changes them |
 | Optimize from personal experience; compare before/after by hand | It finds the bottleneck, rewrites it, and proves the output is identical with Delta time travel |
 | Configure every job setting in the Jobs UI | Describe the schedule once; review and approve the job it creates |
@@ -34,7 +34,7 @@
 [CAST_INVALID_INPUT] The value 'N/A' of the type "STRING" cannot be cast to "INT" ...
 ```
 
-Click **Diagnose error** under the error. Genie Code explains the cause and proposes a fix. **Before you accept**, ask:
+Click **Diagnose Error** in the cell results. Genie Code explains the cause and proposes a fix. **Before you accept**, ask:
 
 ```
 Before you change anything: which loans have dpd = 'N/A' in the 2026-11 DLP file? Are they only loans disbursed in that month? Show me the evidence with a query.
@@ -106,7 +106,9 @@ This notebook takes about a minute and a half for one month. Find the bottleneck
 
 ---
 
-## Step 4 · Schedule it (7 min)
+## Step 4 · Schedule it (7 min, flex step)
+
+Running late? Finish Step 3 first: the facilitator shows this step during the wrap-up.
 
 ```
 Create a Lakeflow job named "<your name> · portfolio mart monthly" that runs this notebook on serverless compute on the 2nd of every month at 06:00 Asia/Ho_Chi_Minh, with the job parameters catalog = ocb_genie_code_lab and snapshot_month empty (the notebook then uses the previous month), 1 retry, and an e-mail to me on failure. Keep the schedule paused and don't run it.
@@ -117,7 +119,9 @@ Create a Lakeflow job named "<your name> · portfolio mart monthly" that runs th
 ✅ **What good looks like.** Genie Code asks for approval to create the job and returns a link. In **Jobs & Pipelines**, check:
 the task points to your notebook · compute is serverless · schedule is monthly on the 2nd at 06:00 Asia/Ho_Chi_Minh and **paused** · retries = 1 · failure e-mail to you · parameters `catalog` and `snapshot_month`.
 
-🔍 If Genie Code offers to walk you through the Jobs UI instead of creating the job, ask for the job definition as a **Declarative Automation Bundle** YAML and create it from that.
+⚠️ **Don't run the job.** With `snapshot_month` empty it builds the previous calendar month, and the synthetic data ends with November 2026. From January 2027, a run stops at once with *"No Finance control totals for … yet"*. That check is deliberate: the notebook never builds a month that Finance has not closed.
+
+🔍 If Genie Code walks you through the Jobs UI instead of creating the job, ask it for the exact settings, create the job yourself in **Jobs & Pipelines → Create → Job** (about 3 minutes), then ask it to check your job against the prompt. Writing the same job as bundle YAML is a stretch goal.
 
 💡 **Production path** (wrap-up topic): production jobs are defined in Git as bundles, reviewed in a merge request, and deployed by CI/CD **as a service principal**. Genie Code helps write and review that YAML; people approve and merge it.
 
@@ -129,7 +133,7 @@ the task points to your notebook · compute is serverless · schedule is monthly
 - *"Write one partition per month with `replaceWhere` instead of overwriting the whole table."*
 - *"Add a data-contract check for the DLP feed (allowed DPD values, numeric amounts) that fails with a clear message."* Bonus: as a Lakeflow Spark Declarative Pipeline with expectations.
 - Open your Git folder's **changes** dialog and review the diff Genie Code made to the notebook. **Don't commit** to the workshop repo.
-- *"Create a Genie Code scheduled task that runs on the 2nd of every month at 08:00 Asia/Ho_Chi_Minh, checks the last run of my portfolio mart job and its reconciliation, and e-mails me only if something failed."*
+- *"Create a Genie Code scheduled task that runs on the 2nd of every month at 08:00 Asia/Ho_Chi_Minh, checks the last run of my portfolio mart job and its reconciliation, and e-mails me only if something failed."* Scheduled tasks run as you and use your Genie allowance every time they run, so **delete it** at the end of the session (full-page Genie Code → **Schedules**).
 
 ## Debrief (facilitator, 2 min)
 

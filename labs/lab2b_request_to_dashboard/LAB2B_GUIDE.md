@@ -19,7 +19,7 @@
 
 ---
 
-## Step 1 · Request → technical spec (7 min)
+## Step 1 · Request → technical spec (5 min)
 
 Open **full-page Genie Code**: on the workspace home page select **✨ Code** in the prompt box, or click **Maximize** in the panel.
 
@@ -34,7 +34,7 @@ Open **full-page Genie Code**: on the workspace home page select **✨ Code** in
 ✅ **What good looks like**
 - Every KPI maps to an existing measure: `outstanding_vnd`, `npl_ratio`, `active_loans`, `disbursed_amount_vnd`. **No new NPL formula.**
 - Dimensions: `snapshot_month`, `region`, `product_name`, `channel`, `branch_name`, `dpd_bucket`.
-- Open questions, for example: the materiality threshold for the branch ranking, the name of the audience group, and how regional managers will see only their region (a Unity Catalog row filter, or one dashboard per region?).
+- Open questions, for example: is the digital share measured by amount or by number of loans; which group holds the risk committee audience; and how regional managers will see only their region (a Unity Catalog row filter, or one dashboard per region?). The branch threshold (50 billion VND) is already in the request, so it should appear in the spec, not as a question.
 
 ---
 
@@ -96,25 +96,29 @@ What are the three most important messages on this dashboard for the risk commit
 
 ---
 
-## Step 5 · Share and operate (5 min)
+## Step 5 · Share and operate (5 min, flex step)
+
+Running late? Finish Step 4 first: the facilitator shows this step during the wrap-up.
 
 1. **Publish** (Genie Code asks for your approval, by design). Note the two credential options:
    - *Embed credentials*: viewers see the data as the publisher, and queries share a cache. This suits a fixed audience the data owner has approved.
    - *Viewer credentials*: every viewer's own Unity Catalog permissions, row filters and masks apply. This suits *"managers see only their region"*.
 2. **Share**: open the share dialog and see how you would grant **CAN VIEW** to a **group** (don't share broadly in the workshop).
-3. **Schedule**: add a monthly schedule on the 2nd at 08:00 Asia/Ho_Chi_Minh and subscribe yourself.
-4. **A Genie Code scheduled task** that reviews the dashboard for you:
-
-```
-Create a Genie Code scheduled task that runs on the 2nd of every month at 09:00 Asia/Ho_Chi_Minh, reviews this dashboard for the latest month, and e-mails me a five-line summary only if the NPL ratio rose by more than 0.2 percentage points month on month.
-```
-
-> 🇻🇳 `Tạo một scheduled task của Genie Code chạy lúc 09:00 ngày 2 hằng tháng (giờ Asia/Ho_Chi_Minh), xem xét dashboard này cho tháng gần nhất và chỉ gửi e-mail tóm tắt 5 dòng cho tôi nếu tỷ lệ nợ xấu tăng hơn 0,2 điểm phần trăm so với tháng trước.`
+3. **Schedule**: add a monthly schedule on the 2nd at 08:00 Asia/Ho_Chi_Minh and subscribe yourself. Delete the schedule at the end of the session unless you want the monthly e-mail.
 
 ---
 
 ## Stretch goals
 
+- **A Genie Code scheduled task** that reviews the dashboard for you (OCB's *operations* step):
+
+  ```
+  Create a Genie Code scheduled task that runs on the 2nd of every month at 09:00 Asia/Ho_Chi_Minh, reviews this dashboard for the latest month, and e-mails me a five-line summary only if the NPL ratio rose by more than 0.2 percentage points month on month.
+  ```
+
+  > 🇻🇳 `Tạo một scheduled task của Genie Code chạy lúc 09:00 ngày 2 hằng tháng (giờ Asia/Ho_Chi_Minh), xem xét dashboard này cho tháng gần nhất và chỉ gửi e-mail tóm tắt 5 dòng cho tôi nếu tỷ lệ nợ xấu tăng hơn 0,2 điểm phần trăm so với tháng trước.`
+
+  Scheduled tasks run as you and use your Genie allowance every time they run, so **delete it** at the end of the session (full-page Genie Code → **Schedules**).
 - **Vintage page:** *"Add a page with the NPL ratio by disbursement quarter for the digital instant loan."* The metric view has no vintage, so Genie Code has to write a custom dataset from `loan_accounts` and the performance tables. Ask it to reconcile that dataset with the metric view for November 2026.
 - **Business users:** if your workspace offers it, add Genie to the published dashboard so viewers can ask follow-up questions, then find the dashboard in **Genie One**.
 - **Promote across environments:** *"Export this dashboard definition to my Git folder so it can be deployed to PILOT and PROD with a bundle."*

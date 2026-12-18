@@ -20,9 +20,9 @@ There are two separate cost lines. Treat them separately.
 
 ### 1. Genie Code usage (the AI part)
 
-- **Pay-as-you-go with a free monthly allowance per user.** Every identified user gets a free amount of Genie usage each month; usage above it is billed in DBUs based on the underlying model usage. Service principals have no free allowance.
+- **Pay-as-you-go with a free monthly allowance per user.** Every identified user gets 150 DBUs of free Genie usage each month, one pool shared by Genie Code, Genie One and Genie Agents, reset on the 1st. Usage above it is billed in DBUs based on the underlying model usage. Service principals have no free allowance.
 - **Budgets** (account console → Usage → Budgets, resource type *Unity Gateway*, tag `databricks-product: genie`) let OCB set a shared monthly ceiling plus daily or monthly limits per user, with overrides per group, alerts by e-mail or webhook, and optional blocking. Enforcement is near real time, so treat a budget as a guardrail rather than an exact cap.
-- **Genie One and Genie Agents usage by users is free during the current promotion** (through 31 January 2027). That is a good window for a business-user pilot.
+- **Genie One and Genie Agents usage by users is free during the current promotion** (through 31 January 2027), and it doesn't count toward the free allowance. That is a good window for a business-user pilot.
 - **Visibility:** `system.billing.usage` holds the actual spend per user and product; the Genie Code events dashboard shows who uses it for what.
 
 **Levers that cut Genie Code consumption** (each one is also a habit taught in the workshop):
@@ -34,10 +34,10 @@ There are two separate cost lines. Treat them separately.
 | Specific prompts with a verification target | Fewer rounds: *"must reconcile with ctl_portfolio_totals"* beats *"check it"* |
 | **Skills for repeated work** (for example `ocb-reconciliation`) | A procedure, or a script, turns a multi-turn task into one short turn for everyone who uses it |
 | Lean workspace instructions; turn off MCP servers you don't use | Both are loaded with every message |
-| Model selector on **Auto**; **Cost optimized** for small edits | Requests that pin a specific model are not covered by the free allowance |
+| Model selector on **Auto**; **Cost optimized** for small edits | Requests that pin a specific model are not covered by the free allowance and are billed at 1.2× that model's list price |
 | Autocomplete and Quick Fix | They do not draw on the paid allowance |
 
-Recommended rollout: a 2–4 week **discovery period** with an alert-only workspace budget, then per-persona tiers (beginner, practitioner, power user) set from observed usage. This is the approach in Databricks' Genie consumption guide.
+Recommended rollout: a 2–4 week **discovery period** with an alert-only budget, then per-persona tiers (beginner, practitioner, power user) set from observed usage. This is the approach in Databricks' [Genie consumption guide](https://docs.databricks.com/aws/en/genie/consumption-guide).
 
 ### 2. Compute (warehouses, notebooks, jobs)
 
@@ -74,7 +74,7 @@ OCB's six steps, mapped to what Genie Code does today and what deliberately stay
                  Business users (Risk, Retail, Branches, Finance)
                  ┌──────────────────────────────────────────────┐
   CONSUME        │ Genie One: one place for dashboards, Genie   │  read-only, runs as the user:
-                 │ Agents and apps, on web, mobile and Slack/Teams │  UC permissions, row filters, masks
+                 │ Agents and apps: web, mobile, Slack, Teams   │  UC permissions, row filters, masks
                  └──────────────────────────────────────────────┘
                                    ▲ certified assets
                  ┌──────────────────────────────────────────────┐
@@ -117,7 +117,7 @@ OCB's six steps, mapped to what Genie Code does today and what deliberately stay
 | Git | Branches and review | Work in Git folders on **feature branches**; Genie Code edits, a person reviews the diff and commits; **branch protection** on `main` in OCB's GitLab (no direct pushes, approvals required). Genie ZeroOps (Beta) pushes a proposed fix only when asked, to a new or named branch, so a pull request is the path to production |
 | Deployment | Declarative Automation Bundles via CI/CD | Jobs, pipelines and dashboards defined in YAML, deployed by Jenkins or GitLab CI as a service principal, the same definition promoted DEV → PILOT → PROD. This also removes today's manual per-environment rebuild |
 | Validation | Evidence before merge | Reconciliation (the `ocb-reconciliation` skill), tests and data-quality expectations in pipelines as merge-request checks |
-| Unattended runs | Least-privilege identities | Genie Code scheduled tasks and Genie Code job tasks run with auto-approve and the creator's or run-as identity. Run them as least-privilege service principals, and grant `CAN MANAGE RUN` only to people you would trust to edit the prompt |
+| Unattended runs | Least-privilege identities | Genie Code scheduled tasks and Genie Code job tasks always run with auto-approve. A scheduled task runs as the user who created it, so keep production checks in jobs. A Genie Code job task runs as the job's *Run as* identity: use a least-privilege service principal, and grant `CAN MANAGE RUN` only to people you would trust to edit the prompt (a parameter override changes what the agent does) |
 | Audit | Full trail | `system.access.audit`, `system.access.assistant_events` (Genie Code events) and Genie Code **traces** (Beta: prompts, code run, assets changed); shared chats for peer review |
 
 **Data handling, stated precisely.** Genie Code runs in OCB's workspace and only sees data the user can access. To answer, it sends the prompt and the relevant context (code, table metadata, sample values, cell outputs) to model endpoints that Databricks operates or that run under **zero-data-retention** terms with model partners. Databricks does not use this data to train models offered to others, and Genie Code respects Geo data-residency controls as a Designated Service. Compared with pasting code into an external chat tool, this keeps the work inside OCB's governed environment.
@@ -131,8 +131,8 @@ OCB's six steps, mapped to what Genie Code does today and what deliberately stay
 - **Genie Code does not load whole repositories into its context.** It works from the asset you have open, the files and notebooks you point to with `@`, what it retrieves for the task, and the `AGENTS.md` files on the folder path. The practical limit is how well the code is organized and documented, not how many repos there are.
 - For repositories that are not cloned into the workspace (for example GitLab-only infrastructure repos), connect Genie Code to the Git provider through an **MCP server** under Customizations → Connectors.
 - **Git folder limits:** no limit on repository size; a working branch can be up to 1 GB; files over 10 MB can't be viewed in the UI; each Git operation can use up to 2 GB of memory and 4 GB of disk. Databricks recommends fewer than 20,000 workspace assets and files, and recommends against monorepos (use sparse checkout for large repositories).
-- **Instructions** (`AGENTS.md`, workspace and user instructions) are read up to 20,000 characters each; **skills** load only when relevant.
-- For repo-wide analysis on a laptop (for example Terraform plus bundles plus CI files across many local clones), **Genie Code CLI** (Beta) works over local folders with the same Databricks context.
+- **Instructions** load with every message: workspace and user instruction files are capped at 20,000 characters, and `AGENTS.md` files should stay just as lean. **Skills** load only when relevant.
+- For repo-wide analysis on a laptop (for example Terraform plus bundles plus CI files across many local clones), **Genie Code CLI** (GA) works over local folders with the same Databricks context.
 
 ### Organizing repos so Genie Code understands the platform
 
@@ -152,7 +152,7 @@ OCB's six steps, mapped to what Genie Code does today and what deliberately stay
 | Setting | Why | Owner |
 |---|---|---|
 | Partner-powered AI features (account and workspace) | Needed for the dashboard authoring agent and the richest agent experience | OCB account admin |
-| Cross-Geo processing for Designated Services | For workspaces outside the US and EU, some Genie Code capabilities use cross-Geo processing; confirm OCB's setting against its data-residency policy | OCB account admin with security |
+| Cross-Geo processing for Designated Services | For workspaces outside the Americas and Europe, some Genie Code models and features use cross-Geo processing; confirm OCB's setting against its data-residency policy | OCB account admin with security |
 | Genie budgets (discovery, then per persona) | Cost guardrails before a broad rollout | OCB account admin |
 | Workspace instructions and workspace skills | Shared rules and standards for every user | OCB workspace admin |
 | Approval-mode guidance (Ask first near production) | Consistent supervision | Platform lead |
