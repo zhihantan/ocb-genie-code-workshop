@@ -41,11 +41,13 @@ print(f"Your schema (write here): {catalog}.{my_schema}")
 
 # MAGIC %md
 # MAGIC ## Step 1 · Find and understand the data (5 min)
-# MAGIC Ask in the Genie Code panel. Prompts are in `LAB1_GUIDE.md` (in English and Vietnamese). Put any code Genie Code writes in the cell below.
+# MAGIC This step happens in the **Genie Code panel**, not in the notebook. The answers appear in the chat: first the tables `/findTables` finds,
+# MAGIC then one table with grain, joins, PII and date ranges. Prompts are in `LAB1_GUIDE.md` (in English and Vietnamese).
+# MAGIC Nothing needs to go in the cell below. Use it only to keep a query you want to reuse, or if Genie Code adds exploration code anyway.
 
 # COMMAND ----------
 
-# Step 1: exploration code from Genie Code goes here
+# Step 1 (optional): the answers for this step are in the Genie Code chat. Keep any query you want to reuse here.
 
 
 # COMMAND ----------
