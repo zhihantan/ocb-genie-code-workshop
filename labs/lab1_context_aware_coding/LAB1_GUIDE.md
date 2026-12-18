@@ -20,6 +20,8 @@ Every prompt below is in English and Vietnamese; use whichever you prefer. Keep 
 
 ## Step 1 · Find and understand the data (5 min)
 
+This step is **chat only**: the answers appear in the Genie Code panel, and nothing needs to go in the notebook. Genie Code may run a few queries to check keys and date ranges. If it adds a cell to the notebook anyway, that's fine: keep it under Step 1 or delete it.
+
 In the Genie Code panel (✨, top right):
 
 ```
