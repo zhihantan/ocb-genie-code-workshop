@@ -50,11 +50,11 @@ It plans, retrieves context, runs code, reads the results and fixes its own erro
 
 ### 6 · Banks already doing this
 
-- **Banco Bradesco:** a new ML optimization feature for credit pricing in about **8 hours instead of 80** with Genie Code
-- **NAB:** **2–4 days** of development saved per use case with Genie and Genie Code
-- *"In banking, we must balance speed with strong governance, and this approach lets us do both."* (NAB)
+- **Banco Bradesco:** new ML optimization features for its credit pricing engines in about **8 hours instead of 80**, with Genie Code
+- **NAB:** early use shows **2–4 days** of development time saved per use case, with Databricks' Genie and Genie Code tools
+- *"In banking, we must balance speed with strong governance, and this approach lets us do both."* (Jessica Cuthbertson, NAB Executive for Data and Analytics)
 
-*Sources: databricks.com/customers/banco-bradesco/genie-code and databricks.com/customers/nab/genie. Attribute precisely: NAB's figure covers Genie and Genie Code together.*
+*Sources: Bradesco, databricks.com/customers/banco-bradesco/genie-code. NAB, its own press release of 18 June 2026 on nab.com.au ("NAB first bank in Australia rolling out conversational AI data tool…"), which is where the 2–4 days and the quote appear. Attribute precisely: NAB's figure covers the Genie and Genie Code rollout together.*
 
 ### 7 · House rules for today
 
@@ -81,6 +81,8 @@ Lab 2A: the reconciliation ✅ and the runtime before and after · Lab 2B: the d
 - **Habits:** one chat per task, `@` references, clear verification targets, **skills** for repeated work, model on Auto
 - **Compute:** gold aggregates and metric views for BI, a right-sized serverless warehouse, refresh on the data's cadence, serverless jobs
 - Genie One and Genie Agents usage by users is free during the current promotion (through 31 Jan 2027)
+
+*Drop the last line if the workshop is after 31 January 2027.*
 
 ### 10 · How far automation goes, and Genie One at scale
 

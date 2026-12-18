@@ -7,8 +7,8 @@
 # MAGIC
 # MAGIC | Issue in the legacy notebook | Root cause | Fix |
 # MAGIC |---|---|---|
-# MAGIC | 1. Run fails with `CAST_INVALID_INPUT` | From the 2026-11 export, DLP sends `dpd = 'N/A'` for loans disbursed in the month (first installment not yet due) | `try_cast` plus an explicit business rule: `N/A` means not yet due, so DPD = 0. Any other non-numeric value still stops the run |
-# MAGIC | 2. Outstanding ~+20–30% vs Finance | `dim_customer` became SCD Type 2 in Sep 2026; the join on `customer_id` matches every version, so loans are duplicated | Join the customer version valid at month end |
+# MAGIC | 1. Run fails with `CAST_INVALID_INPUT` | From the 2026-11 export, DLP sends `dpd = 'N/A'` for loans disbursed in the month (first installment not yet due) | An explicit business rule: `'N/A'` means not yet due, so DPD = 0 (`CASE WHEN dpd = 'N/A' THEN 0 ELSE CAST(dpd AS INT) END`). Any other non-numeric value still stops the run |
+# MAGIC | 2. Outstanding +28% vs Finance | `dim_customer` became SCD Type 2 in Sep 2026; the join on `customer_id` matches every version, so loans are duplicated | Join the customer version valid at month end |
 # MAGIC | 3. Slow | Python UDF for the DPD bucket, plus a driver-side loop that re-runs the whole join for every region × product | Native `CASE WHEN` and one set-based aggregation |
 
 # COMMAND ----------
@@ -36,6 +36,9 @@ src = f"{catalog}.lab_data"
 me = spark.sql("SELECT current_user()").first()[0]
 target_schema = dbutils.widgets.get("target_schema").strip() or "u_" + re.sub(r"[^a-z0-9]", "_", me.split("@")[0].lower())
 target = f"{catalog}.{target_schema}.gold_portfolio_monthly"
+# Never build a month that Finance has not closed (scheduled runs on the 2nd process the previous month)
+if spark.table(f"{src}.ctl_portfolio_totals").filter(F.col("snapshot_month") == F.lit(snapshot_date).cast("date")).isEmpty():
+    raise ValueError(f"No Finance control totals for {snapshot_month} yet: run this notebook after month-end close")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{target_schema}")
 print(f"Building {target} for snapshot month {snapshot_month}")
 t0 = time.time()

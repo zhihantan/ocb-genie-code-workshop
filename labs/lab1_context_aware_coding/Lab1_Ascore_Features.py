@@ -17,10 +17,10 @@
 # MAGIC | Step | Minutes | OCB use case |
 # MAGIC |---|---|---|
 # MAGIC | 1 · Find and understand the data | 5 | Data mapping and exploration (Data Science) |
-# MAGIC | 2 · Generate window features | 10 | Repetitive, structured code generation |
+# MAGIC | 2 · Generate window features | 8 | Repetitive, structured code generation |
 # MAGIC | 3 · Column-by-column quality checks | 5 | Repetitive tasks |
 # MAGIC | 4 · Convert legacy Oracle SQL | 7 | Convert and explain |
-# MAGIC | 5 · Make it follow OCB conventions | 5 | Code formatting and conventions |
+# MAGIC | 5 · Make it follow OCB conventions (flex step) | 5 | Code formatting and conventions |
 
 # COMMAND ----------
 
@@ -51,7 +51,7 @@ print(f"Your schema (write here): {catalog}.{my_schema}")
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## Step 2 · Generate the window features (10 min)
+# MAGIC ## Step 2 · Generate the window features (8 min)
 # MAGIC Target table: `<catalog>.<your schema>.ft_ascore_casa`, **one row per application** since 2025-01-01.
 
 # COMMAND ----------
@@ -106,7 +106,7 @@ print(f"Your schema (write here): {catalog}.{my_schema}")
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## Step 5 · Make it follow OCB conventions (5 min)
+# MAGIC ## Step 5 · Make it follow OCB conventions (5 min, flex step: if you are late, finish Step 4 and watch the facilitator demo)
 # MAGIC Open `AGENTS.md` at the root of this repo: Genie Code reads it automatically for every notebook in this folder tree.
 # MAGIC Then ask Genie Code to review your Step 2 query against it (see the guide).
 

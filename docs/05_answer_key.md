@@ -26,7 +26,7 @@ Genie Code's wording will differ from attendee to attendee. Check the **facts an
 | 1 | Grain: application / transaction / inquiry / **customer version**. Joins on `customer_id`. PII: `full_name`, `national_id`, `phone_number`. Dates: applications 2022-07-01 → 2026-11-30, CASA 2024-01-01 → 2026-11-30, CIC 2023-06 → 2026-11 | Misses SCD2 → ask *"Is customer_id unique in dim_customer?"* |
 | 2 | `ft_ascore_casa`: **222,241 rows**, 24 features named `f_casa_<measure>_<agg>_<window>`. 5,305 applications have no CASA history (all zeros); 68,596 have ≥ 5 salary credits in 6 months; average 3-month inflow 25.7 million VND | Inner join (fewer rows); `<=` instead of `<` on `application_date` (leakage); invented codes such as `'C'` or `'SAL'` → ask it to check `SELECT DISTINCT txn_type, direction` |
 | 3 | 0 nulls, 0 negatives, unique `application_id`, 0 rows that break 1m ≤ 3m ≤ 6m ≤ 12m | Writes one query per column → ask for a single `UNION ALL` / `stack` query |
-| 4 | **126,788 rows** (all applications since 2025-12-01). Code mapping `'SAL'` → `'SALARY'`, `'C'` → `'CR'`. Date conditions in the `LEFT JOIN … ON` clause | Date conditions moved to `WHERE` → **124,943 rows** (1,845 applicants without recent transactions silently dropped). This is the most valuable coaching moment in Lab 1 |
+| 4 | **126,788 rows** (all applications since 2025-12-01). Code mapping `'SAL'` → `'SALARY'`, `'C'` → `'CR'`. Date conditions in the `LEFT JOIN … ON` clause. Keeping `nvl`, `nvl2` or `decode` is fine: Databricks SQL supports them | Date conditions moved to `WHERE` → **124,943 rows** (1,845 applicants without recent transactions silently dropped). This is the most valuable coaching moment in Lab 1 |
 | 5 | Cites `AGENTS.md`: header comment, table `COMMENT`, column comments, naming, no `SELECT *` | If it doesn't mention `AGENTS.md`: check the notebook is opened from the repo folder (the file must be on the folder path) |
 
 **Stretch (bad rate by salary band).** Loans disbursed Jan–Oct 2025, bad = DPD > 90 within 12 months:
@@ -44,7 +44,7 @@ Reference solution: `solutions/Lab1_Ascore_Features_SOLUTION` (dry run: about 50
 | 2 · Evidence | Rows: perf **146,216** → after `loan_accounts` 146,216 → after `dim_customer` **187,597** (+28.3%). Outstanding **+28.4%** vs Finance. 49,657 customers have several SCD2 versions |
 | 2 · After the fix | Reconciliation ✅ for all 4 products (table below). `is_current` and the as-of join give the same result for 2026-11; only the as-of join is right for restating earlier months |
 | 3 · Optimization | Bottlenecks: the Python UDF and the region × product loop (16 sub-plans + 16 `count()` actions). Dry run end to end: **about 88 s → about 20 s**. Time travel `EXCEPT ALL` in both directions = **0 rows**; the output also equals `gold_loan_portfolio_monthly` for 2026-11 (0 rows difference) |
-| 4 · Job | Task = the attendee's notebook; serverless; Quartz cron `0 0 6 2 * ?`, time zone `Asia/Ho_Chi_Minh`, **PAUSED**; parameters `catalog`, `snapshot_month` (empty); `max_retries` 1; `email_notifications.on_failure` = attendee |
+| 4 · Job | Task = the attendee's notebook; serverless; Quartz cron `0 0 6 2 * ?`, time zone `Asia/Ho_Chi_Minh`, **PAUSED**; parameters `catalog`, `snapshot_month` (empty); `max_retries` 1; `email_notifications.on_failure` = attendee. From January 2027, a run stops at once with *"No Finance control totals for <previous month> yet"*: expected, because the synthetic data ends with November 2026 |
 
 **Reconciliation, 2026-11**
 
@@ -105,5 +105,7 @@ Reference solution: `solutions/Portfolio_Mart_Monthly_SOLUTION`.
 | Legacy + fixes 1 and 2 | ✅ | about 88 s |
 | `solutions/Portfolio_Mart_Monthly_SOLUTION` | ✅, identical output | about 20 s |
 | `solutions/Lab1_Ascore_Features_SOLUTION` | ✅ | about 50 s |
+| Legacy `Portfolio_Mart_Monthly` with `snapshot_month = 2026-12` | ❌ *No Finance control totals for 2026-12 yet* (as designed) | about 20 s |
+| `setup/99_teardown` with `confirm` empty | Prints the plan, drops nothing (as designed) | about 20 s |
 
 Serverless jobs retried failed tasks once automatically during the dry run. Attendees running interactively are not affected.

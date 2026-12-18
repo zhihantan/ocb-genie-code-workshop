@@ -4,8 +4,8 @@
 # MAGIC
 # MAGIC **OCB × Databricks · Genie Code hands-on workshop**
 # MAGIC
-# MAGIC Run this notebook **once** before the workshop (recommended: T-7 days) on serverless compute.
-# MAGIC It takes about 5–8 minutes and is safe to re-run: every object is created with `CREATE OR REPLACE` / overwrite.
+# MAGIC Run this notebook **once** before the workshop (recommended: T-10 days) on serverless compute.
+# MAGIC It takes about 4–5 minutes and is safe to re-run: every object is created with `CREATE OR REPLACE` / overwrite.
 # MAGIC
 # MAGIC All data is **synthetic and seeded**: names, IDs, phone numbers and amounts are generated. Nothing comes from OCB systems.
 # MAGIC

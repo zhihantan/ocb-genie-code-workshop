@@ -23,7 +23,7 @@
 | `/optimize` | Performance suggestions for SQL / PySpark |
 | `/doc` | Add comments to the code, shown as a diff |
 | `/prettify` | Format SQL |
-| **Diagnose error** button | Appears under a failed cell; runs `/fix` with the stack trace |
+| **Diagnose Error** button | Appears in the cell results when a cell fails; analyzes the error, including environment errors, and proposes a fix |
 
 ## Prompt patterns that work
 
