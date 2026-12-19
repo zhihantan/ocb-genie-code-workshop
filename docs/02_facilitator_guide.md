@@ -1,7 +1,7 @@
 # Facilitator guide: run of show
 
 For the Databricks facilitators. Read it together with the [plan](01_workshop_plan.md) and the [answer key](05_answer_key.md).
-Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.md`](../slides/opening_and_wrapup.md).
+Slide numbers follow the 22-slide workshop deck. The talk content is also in [`slides/opening_and_wrapup.md`](../slides/opening_and_wrapup.md), which maps its slides to the deck.
 
 ## Before the room opens (T-45 min)
 
@@ -14,20 +14,20 @@ Slide content for the opening and the wrap-up is in [`slides/opening_and_wrapup.
 
 ## Run of show
 
-| Clock | Min | Block | Lead | Say / do | Watch for |
-|---|---|---|---|---|---|
-| 0:00 | 3 | Welcome | OCB host, then lead | OCB host: why the data team is here (2 min). Lead: agenda, two labs per person, tracks after the break | Late arrivals: send them straight to Start Here |
-| 0:03 | 4 | How Genie Code works today | Lead | Slides 2–7: today's three use cases; one agent across notebooks, SQL, pipelines, dashboards and jobs; context = Unity Catalog + your code + `@` + `AGENTS.md` / skills / memory; you stay in control (permissions, Auto-approve vs Ask first, diffs); banks already doing this; house rules | Keep it to 4 minutes; the labs teach the rest |
-| 0:07 | 3 | **Live demo** (script below) | Lead | Full-page Genie Code: one question on the data, then a peek at `AGENTS.md` | Don't run anything slow live |
-| 0:10 | 5 | Start Here | All | *"Run all, then do the 4 settings at the bottom."* Floaters walk the room | Anyone with ❌ → OCB admin, now |
-| 0:15 | 2 | Lab 1 intro | Lead | Scenario: A-score features. *"Prompts are in the guide, in English and Vietnamese. Check every result against **What good looks like**."* | |
-| 0:17 | 33 | **Lab 1** | All | Floaters coach; lead calls time checks at 0:23 (step 2), 0:36 (step 4) and 0:43 (step 5, the flex step). At 0:46, show step 5 from the front for anyone still on step 4 | See the coaching notes below |
-| 0:50 | 10 | Break / catch-up | | Remind: after the break, open the guide for your track | Behind on Lab 1? Use the break to finish step 4, skip step 5 |
-| 1:00 | 3 | Track kick-off | Track leads | 2A: switch to **Ask first** now. 2B: read `business_request.md` first | Wrong track? Fine, they can switch |
-| 1:03 | 37 | **Lab 2A / 2B** | Tracks | Time checks. 2A: 1:10 step 2 · 1:20 step 3 · 1:30 step 4 (flex). 2B: 1:08 step 2 · 1:23 step 3 · 1:33 step 5 (flex). At 1:30, pick the show-and-tell volunteers (one per track) | Stuck agents: *stop, add detail, continue* |
-| 1:40 | 8 | Show and tell | Volunteers | 4 minutes each: 2A shows the reconciliation ✅ and the before/after runtime; 2B shows the dashboard and its three messages | Volunteer drives, facilitator narrates |
-| 1:48 | 10 | Production guardrails, cost, Q&A | Lead | Slides 9–12 (answers to OCB's questions). Park deep dives for the follow-up sessions | Use `04_advisory_answers.md` for precise wording |
-| 1:58 | 2 | Next steps and survey | OCB host | Slide 13: the three follow-ups; survey QR code | |
+| Clock | Min | Block | Slides | Lead | Say / do | Watch for |
+|---|---|---|---|---|---|---|
+| 0:00 | 3 | Welcome | 1–2 | OCB host, then lead | OCB host: why the data team is here (2 min). Lead: agenda, two labs per person, tracks after the break | Late arrivals: send them straight to Start Here |
+| 0:03 | 4 | How Genie Code works today | 3–8 | Lead | Today's three use cases; one agent across notebooks, SQL, pipelines, dashboards and jobs; context = Unity Catalog + your code + `@` + `AGENTS.md` / skills / memory; you stay in control (permissions, Auto-approve vs Ask first, diffs); banks already doing this; house rules | Keep it to 4 minutes; the labs teach the rest |
+| 0:07 | 3 | **Live demo** (script below) | 9 | Lead | Full-page Genie Code: one question on the data, then a peek at `AGENTS.md` | Don't run anything slow live |
+| 0:10 | 5 | Start Here | 10 | All | *"Run all, then do the 4 settings at the bottom."* Floaters walk the room | Anyone with ❌ → OCB admin, now |
+| 0:15 | 2 | Lab 1 intro | 11 | Lead | Scenario: A-score features. *"Prompts are in the guide, in English and Vietnamese. Check every result against **What good looks like**."* | |
+| 0:17 | 33 | **Lab 1** | 11 | All | Floaters coach; lead calls time checks at 0:23 (step 2), 0:36 (step 4) and 0:43 (step 5, the flex step). At 0:46, show step 5 from the front for anyone still on step 4 | See the coaching notes below |
+| 0:50 | 10 | Break / catch-up | 12 | | Remind: after the break, open the guide for your track | Behind on Lab 1? Use the break to finish step 4, skip step 5 |
+| 1:00 | 3 | Track kick-off | 13 | Track leads | 2A: switch to **Ask first** now. 2B: read `business_request.md` first | Wrong track? Fine, they can switch |
+| 1:03 | 37 | **Lab 2A / 2B** | 14 (2A) · 15 (2B) | Tracks | Time checks. 2A: 1:10 step 2 · 1:20 step 3 · 1:30 step 4 (flex). 2B: 1:08 step 2 · 1:23 step 3 · 1:33 step 5 (flex). At 1:30, pick the show-and-tell volunteers (one per track) | Stuck agents: *stop, add detail, continue* |
+| 1:40 | 8 | Show and tell | 16 | Volunteers | 4 minutes each: 2A shows the reconciliation ✅ and the before/after runtime; 2B shows the dashboard and its three messages | Volunteer drives, facilitator narrates |
+| 1:48 | 10 | Production guardrails, cost, Q&A | 17–21 | Lead | Answers to OCB's questions: cost, automation, Genie One at scale, safety, repos. Park deep dives for the follow-up sessions | Use `04_advisory_answers.md` for precise wording |
+| 1:58 | 2 | Next steps and survey | 22 | OCB host | The three follow-ups; survey QR code | |
 
 **If you run late:** cut the flex steps: Lab 1 step 5 (show it from the front in 2 minutes) and Lab 2A step 4 / Lab 2B step 5 (demo them during the wrap-up). **Never cut the wrap-up**: it answers OCB's questions.
 
