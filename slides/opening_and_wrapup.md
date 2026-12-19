@@ -3,6 +3,21 @@
 Slide-by-slide content for the two talk blocks. Keep each slide to its headline plus three or four lines; the labs carry the detail.
 Speaker notes are in *italics*.
 
+The workshop deck has 22 slides: these 13 talk slides, plus slides for the agenda and the hands-on blocks. The facilitator guide uses the deck's numbering:
+
+| This file | Workshop deck |
+|---|---|
+| 1 · Title | 1 |
+| (deck only) | 2 · Agenda |
+| 2–7 · Your use cases → House rules | 3–8 |
+| (deck only) | 9 · Live demo · 10 · Start Here · 11 · Lab 1 · 12 · Break · 13 · Choose your track · 14 · Lab 2A · 15 · Lab 2B |
+| 8 · Show and tell | 16 |
+| 9 · Cost | 17 |
+| 10 · Automation and Genie One at scale | 18 (automation) and 19 (Genie One at scale) |
+| 11 · Safe in production | 20 |
+| 12 · Repos and context | 21 |
+| 13 · Next steps | 22 |
+
 ---
 
 ## Opening
